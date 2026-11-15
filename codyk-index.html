@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cody Kitaura | Editor of Dateline UC Davis</title>
+<meta name="description" content="Cody Kitaura edits Dateline UC Davis, the weekly newsletter for UC Davis faculty and staff. He writes, shoots video and builds his own AI tools, and keeps the writing and the editorial judgment with people.">
+<link rel="canonical" href="https://codyk.net/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Cody Kitaura">
+<meta property="og:title" content="Cody Kitaura | Editor of Dateline UC Davis">
+<meta property="og:description" content="I edit the weekly newsletter for UC Davis faculty and staff. If you do internal communications at a university, I'd like to trade notes.">
+<meta property="og:url" content="https://codyk.net/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%232452b8'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial,sans-serif' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3ECK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&family=Caveat:wght@700&display=swap">
+<style>
+/* Layout: one left-aligned reading column. Section names sit in a narrow
+   left margin, the way a slug sits beside copy. The only decoration is one
+   editor's mark in the opening lines: red pencil deletes, blue pencil adds. */
+:root{
+  --bg:#f6f7f9;        /* cool paper */
+  --ink:#161a22;       /* text */
+  --ink-2:#4a5262;     /* secondary text */
+  --rule:#d5d9e1;      /* hairlines */
+  --blue:#2452b8;      /* blue pencil: links, additions */
+  --red:#c23a2b;       /* red pencil: the one deletion */
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#11141a;--ink:#e9ebf0;--ink-2:#a3abb9;--rule:#2c323d;--blue:#93b2f5;--red:#f08878;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11141a;--ink:#e9ebf0;--ink-2:#a3abb9;--rule:#2c323d;--blue:#93b2f5;--red:#f08878;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--serif);font-size:1.1875rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;font-family:var(--sans);font-size:.9rem}
+.skip:focus{left:0;z-index:20}
+
+.page{
+  max-width:68rem;margin:0 auto;padding-block:1.5rem 3rem;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+}
+
+/* ---- Top line ---- */
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;font-family:var(--sans)}
+.wordmark{font-size:1.0625rem;font-weight:700;letter-spacing:-.01em}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:.9375rem}
+.top nav a{color:var(--ink-2);text-decoration:none}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+
+/* ---- Opening ---- */
+.hero{padding-block:4.5rem 4rem}
+.statement{
+  font-family:var(--sans);font-weight:600;letter-spacing:-.015em;line-height:1.2;
+  font-size:clamp(1.5rem,1.2rem + 1.4vw,2.125rem);max-width:22em;text-wrap:balance;
+}
+/* Proofreader's insertion: "edt" on the line, a caret under the gap, the missing letter pencilled in above. */
+.ins{position:relative;display:inline-block;width:.14em;color:var(--blue)}
+.ins-l{position:absolute;left:50%;bottom:.7em;transform:translateX(-50%) rotate(-5deg);font-family:"Caveat","Bradley Hand","Segoe Print",cursive;font-weight:700;font-size:1.25em;line-height:1;letter-spacing:0}
+.ins-c{position:absolute;left:50%;top:.03em;width:.5em;height:.34em;transform:translateX(-50%);overflow:visible}
+.lede{margin-top:1.5rem;max-width:38rem;display:grid;gap:1rem}
+
+/* ---- Sections ---- */
+.row{
+  display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.25rem 3rem;
+  padding-block:3.5rem;border-top:1px solid var(--rule);
+}
+.row > h2{
+  font-family:var(--sans);font-size:.8125rem;font-weight:600;line-height:1.4;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-top:.5rem;
+}
+.body{min-width:0;display:grid;gap:1.1rem;align-content:start}
+.body > p,.body > ul.questions,.body > .note{max-width:40rem}
+h3{font-family:var(--sans);font-size:1.0625rem;font-weight:700;letter-spacing:-.005em;line-height:1.3;margin-bottom:.35rem}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 2.5rem}
+.trio p{font-size:1.0625rem;line-height:1.55}
+
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.75rem}
+.split > div{min-width:0;padding-block:.25rem}
+.split > div:first-child{padding-right:2.5rem}
+.split > div + div{padding-left:2.5rem;border-left:1px solid var(--rule)}
+.split h3{margin-bottom:1rem}
+.split ul{display:grid;gap:1rem;font-size:1.0625rem;line-height:1.55}
+.split strong{font-family:var(--sans);font-weight:700;font-size:.9688rem}
+.test{font-size:1.3125rem;line-height:1.45;margin-top:.75rem}
+
+.questions{display:grid;gap:.85rem;font-size:1.25rem;line-height:1.4;font-style:italic}
+
+.contact{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.5rem 1.5rem;margin-top:.75rem;max-width:40rem}
+.contact dt,.history dt{font-family:var(--sans);font-size:.875rem;color:var(--ink-2);padding-top:.28rem}
+.contact dd{overflow-wrap:anywhere}
+
+.stories{border-bottom:1px solid var(--rule);max-width:44rem}
+.stories li{padding-block:1.1rem;border-top:1px solid var(--rule)}
+.stories a{font-family:var(--sans);font-weight:600;font-size:1.125rem;line-height:1.3;letter-spacing:-.005em}
+.stories span{display:block;font-family:var(--sans);font-size:.875rem;color:var(--ink-2);margin:.2rem 0 .3rem}
+.stories p{font-size:1.0625rem;line-height:1.5}
+
+.history{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.7rem 1.5rem;max-width:44rem}
+.history dt{font-variant-numeric:tabular-nums}
+.history dd{font-size:1.0625rem;line-height:1.5}
+.note{font-size:1.0625rem;color:var(--ink-2)}
+
+footer{border-top:1px solid var(--rule);padding-top:1.5rem;font-family:var(--sans);font-size:.875rem;color:var(--ink-2)}
+.egg{all:unset;cursor:pointer;border-radius:2px}
+.egg:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.retro-only{display:none}
+
+@media (max-width:900px){
+  .trio{grid-template-columns:1fr;gap:1.5rem}
+}
+@media (max-width:760px){
+  .hero{padding-block:3rem 3.25rem}
+  .row{grid-template-columns:1fr;padding-block:2.5rem;gap:1rem}
+  .row > h2{padding-top:0}
+  .split{grid-template-columns:1fr}
+  .split > div:first-child{padding-right:0;padding-bottom:1.75rem}
+  .split > div + div{padding-left:0;padding-top:1.75rem;border-left:0;border-top:1px solid var(--rule)}
+  .history{grid-template-columns:6.75rem minmax(0,1fr);gap:.7rem 1rem}
+}
+
+/* ---- 1998 mode (hidden; the © in the footer, or the Konami code) ---- */
+.retro-banner{display:flex;align-items:center;gap:.75rem;padding:.4rem .6rem;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f);border-bottom:4px ridge #ffd700;font-family:"Comic Sans MS","Chalkboard SE",cursive}
+.ticker{flex:1;min-width:0;overflow:hidden;color:#fff;font-weight:700;text-shadow:2px 2px 0 #000;font-size:1rem}
+.ticker span{display:inline-block}
+.retro-banner button{flex:none;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;background:#c0c0c0;border:3px outset #fff;color:#000;padding:.2rem .6rem}
+body.retro{
+  --bg:#000080;--ink:#00ff66;--ink-2:#ffff66;--rule:#ff00ff;--blue:#00ffff;--red:#ff3030;
+  --serif:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;--sans:var(--serif);
+  background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ff0 1px,transparent 1.5px);
+  background-size:90px 90px,130px 130px;background-position:0 0,45px 60px;
+}
+body.retro .statement{color:#ff0;text-shadow:3px 3px 0 #f0f,6px 6px 0 #0ff;letter-spacing:0}
+body.retro .wordmark{color:#ff0;text-shadow:2px 2px 0 #f0f}
+body.retro .row{border:5px ridge #f0f;border-top-width:5px;padding:1.5rem;margin-bottom:1.25rem;background:#000}
+body.retro .row > h2{color:#f33;font-size:1.25rem;text-decoration:underline;letter-spacing:0}
+body.retro h3,body.retro .split strong{color:#ff0}
+body.retro a{text-decoration-thickness:2px}
+body.retro .retro-only{display:block;margin-top:.75rem;color:#ff0;font-weight:700}
+@media (prefers-reduced-motion:no-preference){
+  .ticker span{padding-left:100%;white-space:nowrap;animation:ticker 20s linear infinite}
+  .ticker:hover span{animation-play-state:paused}
+  body.retro .retro-only{animation:blink 1.2s steps(2,start) infinite}
+}
+@keyframes ticker{to{transform:translateX(-100%)}}
+@keyframes blink{to{visibility:hidden}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Cody Kitaura",
+  "url": "https://codyk.net/",
+  "jobTitle": "News and Media Relations Specialist",
+  "description": "Editor of Dateline UC Davis, the weekly newsletter for UC Davis faculty and staff.",
+  "worksFor": {"@type": "CollegeOrUniversity", "name": "University of California, Davis", "url": "https://www.ucdavis.edu/"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "California State University, Sacramento"},
+  "knowsAbout": ["Internal communications", "Higher education communications", "Editing", "Newsletters", "Video production", "AI in newsrooms"],
+  "sameAs": ["https://www.linkedin.com/in/codytoshiro"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="retro-banner" id="retroBanner" hidden>
+  <div class="ticker"><span>★ WELCOME TO CODY'S HOMEPAGE ★ BEST VIEWED IN NETSCAPE NAVIGATOR 4.0 AT 800×600 ★ SIGN MY GUESTBOOK ★</span></div>
+  <button type="button" id="retroExit">Back to the present</button>
+</div>
+
+<div class="page">
+  <header class="top">
+    <h1 class="wordmark">Cody Kitaura</h1>
+    <nav aria-label="Sections">
+      <a href="#tools">New tools</a>
+      <a href="#notes">Trade notes</a>
+      <a href="#stories">Stories</a>
+      <a href="#background">Background</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="statement">I ed<span class="ins"><span class="ins-l">i</span><svg class="ins-c" viewBox="0 0 20 14" aria-hidden="true"><path d="M2 13 L10 2 L18 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>t the weekly newsletter for UC Davis faculty and staff.</p>
+      <div class="lede">
+        <p>It's called Dateline UC Davis. It has been going to campus employees since 1987, about 13,000 of them now, and I've been its editor since 2023.</p>
+        <p>I've worked in the university's Strategic Communications office since 2014. Before that I was a newspaper reporter and a local news editor.</p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="job-h">
+      <h2 id="job-h">The job</h2>
+      <div class="body">
+        <div class="trio">
+          <div>
+            <h3>Editing</h3>
+            <p>Each edition gathers news from 20 to 30 offices around campus. I decide what earns a place, cut each item down to what a busy person needs, and put it all in order.</p>
+          </div>
+          <div>
+            <h3>Writing</h3>
+            <p>I report and write news and features about the university, for Dateline and for UC Davis Magazine.</p>
+          </div>
+          <div>
+            <h3>Video</h3>
+            <p>I shoot and edit video when a story is better shown than told. I've also taught other editors how to do it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="row" id="tools" aria-labelledby="tools-h">
+      <h2 id="tools-h">New tools</h2>
+      <div class="body">
+        <p>I've picked up new tools throughout my career when they helped tell a story faster or more clearly. That was video in my newspaper days, then analytics and motion graphics, and now AI.</p>
+        <p>I use AI every week and have built my own tools with it. I'm also strict about where it stops.</p>
+        <div class="split">
+          <div>
+            <h3>Where I use AI</h3>
+            <ul>
+              <li><strong>Finding stories.</strong> A script I built with an AI assistant checks about 56 campus websites every Friday and emails me what's new. I'm not a programmer. I described what I needed in plain English and tested it until it worked.</li>
+              <li><strong>Counting.</strong> Another one compiles each month's readership numbers, so my time goes to working out what they mean.</li>
+              <li><strong>Chores.</strong> Reformatting, converting files and the other repetitive steps between a finished edition and a sent one.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What stays with people</h3>
+            <ul>
+              <li><strong>Writing.</strong> Nothing in Dateline is written by AI.</li>
+              <li><strong>Judgment.</strong> What runs, what leads and what gets cut are an editor's decisions.</li>
+              <li><strong>Trust.</strong> Interviewing someone and getting their story right is work between people.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="test">The question I ask of any new tool is whether it gives an editor more time to edit.</p>
+      </div>
+    </section>
+
+    <section class="row" id="notes" aria-labelledby="notes-h">
+      <h2 id="notes-h">Trade notes</h2>
+      <div class="body">
+        <p>If you handle internal communications at a university, I'd like to hear how you do it. I like my job and I'm not for hire. I do have questions I haven't answered, and you may have answered them already.</p>
+        <ul class="questions">
+          <li>How do you show the value of a newsletter whose job is to send readers to other people's stories?</li>
+          <li>How do you get busy colleagues across campus to send you their news?</li>
+          <li>What have you asked in a reader survey that told you something you could act on?</li>
+          <li>Where have you drawn the line on AI, and has it moved?</li>
+        </ul>
+        <dl class="contact">
+          <dt>Email</dt><dd><a href="mailto:cody@codyk.net">cody@codyk.net</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/codytoshiro" target="_blank" rel="noopener">linkedin.com/in/codytoshiro</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="row" id="stories" aria-labelledby="stories-h">
+      <h2 id="stories-h">Stories</h2>
+      <div class="body">
+        <p>Most of my work now is editing, which doesn't carry a byline. These are a few stories I wrote.</p>
+        <ul class="stories">
+          <li>
+            <a href="https://magazine.ucdavis.edu/farm-to-dining-hall/" target="_blank" rel="noopener">Farm to Dining Hall</a>
+            <span>UC Davis Magazine</span>
+            <p>Fermenting vinegars, cricket protein and the people rethinking what a campus dining hall serves.</p>
+          </li>
+          <li>
+            <a href="https://magazine.ucdavis.edu/who-is-to-blame-for-californias-drought/" target="_blank" rel="noopener">Who Is to Blame for California's Drought?</a>
+            <span>UC Davis Magazine</span>
+            <p>What researchers learned from the blame game people played on social media during the drought.</p>
+          </li>
+          <li>
+            <a href="https://www.ucdavis.edu/health/news/minibrains-move-closer-helping-patients" target="_blank" rel="noopener">Minibrains Move a Step Closer to Helping Patients</a>
+            <span>UC Davis News</span>
+            <p>Lab-grown brain tissue, explained for readers who aren't neuroscientists.</p>
+          </li>
+          <li>
+            <a href="https://codyk.net/clips/elmo.pdf" target="_blank" rel="noopener">Bringing Elmo to Juvenile Hall</a>
+            <span>Rosemont Patch, from my reporting years</span>
+            <p>Some residents of Sacramento County Juvenile Hall earn a GED. Some learn to play peek-a-boo.</p>
+          </li>
+        </ul>
+        <p class="note">Video I shot and edited is in <a href="https://youtube.com/playlist?list=PL9SwmNoiwav1p1HF9RCACxJbbhuMFQPnY" target="_blank" rel="noopener">a playlist on YouTube</a>.</p>
+      </div>
+    </section>
+
+    <section class="row" id="background" aria-labelledby="background-h">
+      <h2 id="background-h">Background</h2>
+      <div class="body">
+        <dl class="history">
+          <dt>2023–present</dt><dd>Editor, Dateline UC Davis</dd>
+          <dt>2014–present</dt><dd>News and Media Relations Specialist, UC Davis Strategic Communications</dd>
+          <dt>2014</dt><dd>Public Information Officer, California State Board of Equalization</dd>
+          <dt>2010–2014</dt><dd>Local editor, then senior local editor, Patch</dd>
+          <dt>2009–2010</dt><dd>Staff writer, Elk Grove Citizen</dd>
+          <dt>Education</dt><dd>B.A. in journalism, magna cum laude, California State University, Sacramento</dd>
+          <dt>Service</dt><dd>Asian American Journalists Association member since 2008 and Sacramento chapter board member</dd>
+        </dl>
+        <p class="note">The longer version is on <a href="https://www.linkedin.com/in/codytoshiro" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><button type="button" class="egg" id="egg" aria-label="Copyright. Also switches the page to 1998 mode." aria-pressed="false">©</button> <span id="year">2026</span> Cody Kitaura. This is my personal site. Opinions here are mine, not UC Davis'.</p>
+    <p class="retro-only">🚧 UNDER CONSTRUCTION 🚧 You are visitor no. 001337</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var body = document.body;
+  var egg = document.getElementById("egg");
+  var banner = document.getElementById("retroBanner");
+
+  function setRetro(on){
+    body.classList.toggle("retro", on);
+    banner.hidden = !on;
+    egg.setAttribute("aria-pressed", String(on));
+  }
+  egg.addEventListener("click", function(){ setRetro(!body.classList.contains("retro")); });
+  document.getElementById("retroExit").addEventListener("click", function(){ setRetro(false); egg.focus(); });
+
+  var seq = ["arrowup","arrowup","arrowdown","arrowdown","arrowleft","arrowright","arrowleft","arrowright","b","a"];
+  var buf = [];
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && body.classList.contains("retro")) { setRetro(false); return; }
+    buf.push((e.key || "").toLowerCase());
+    if (buf.length > seq.length) buf.shift();
+    if (buf.length === seq.length && buf.every(function(k,i){ return k === seq[i]; })) {
+      buf = [];
+      setRetro(!body.classList.contains("retro"));
+    }
+  });
+})();
+</script>
+</body>
+</html>
